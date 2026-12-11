@@ -132,7 +132,10 @@
   line-height: 1.15;
 }
 
-.afterHero { padding-top: 110px; }
+/* Space below the hero so the overlapping fact cards never cover the next section.
+   Uses margin (not padding) and extra specificity so the school page's panel
+   padding and the student page's band margin can't override it. */
+.page .heroBand + .afterHero { margin-top: 110px; }
 
 .gradeComingSoon {
   min-height: 92px;
@@ -170,7 +173,7 @@
 
 @media (max-width: 900px) {
   .factsRow { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: -110px; }
-  .afterHero { padding-top: 140px; }
+  .page .heroBand + .afterHero { margin-top: 140px; }
   .heroSymbols span { font-size: 150px; }
 }
 
@@ -180,7 +183,7 @@
   .factCard { padding: 16px 10px; }
   .factCard:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .factCard dd { font-size: 18px; }
-  .afterHero { padding-top: 24px; }
+  .page .heroBand + .afterHero { margin-top: 24px; }
   .heroBand .hero .heroLead { font-size: 17px; }
   .heroSymbols { display: none; }
 }

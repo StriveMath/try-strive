@@ -4,8 +4,9 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import styles from '@/styles/MathCompetitionStudents.module.css'
+import s27 from '@/styles/MathCompetition2027.module.css'
 
-const REGISTER_URL = 'https://airtable.com/appaYCParRb93bseW/pagj0osHIZNfSOXj9/form?prefill_Competition=Strive%27s%20Interschools%20Mathematics%20Competition%20-%20September%202026'
+const REGISTER_URL = 'https://airtable.com/appaYCParRb93bseW/pagj0osHIZNfSOXj9/form?prefill_Competition=Strive%27s%20Interschools%20Mathematics%20Competition%20-%20February%202027'
 
 const processSteps = [
   ['Sign up', 'Complete the student entry form via the “Register” button.'],
@@ -31,11 +32,17 @@ const photos = [
 ]
 
 const competitionFacts = [
-  ['Date', 'Sat 5 Sep'],
+  ['Date', 'Sat 27 Feb'],
   ['Time', '10:00am SGT'],
   ['Duration', '1.5 hours'],
   ['Format', 'Fully online'],
+  ['Grades', '4 to IB'],
 ]
+
+// Practice questions exist for Grades 4–9 only. The IB-level buttons are shown
+// as "Coming soon" placeholders until that practice content is ready.
+const practiceGrades = [4, 5, 6, 7, 8, 9]
+const comingSoonGrades = ['Grade 10', 'IB Year 1', 'IB Year 2']
 
 const winnerPosts = [
   {
@@ -52,55 +59,57 @@ const winnerPosts = [
   },
 ]
 
-export default function MathCompetitionStudents() {
+export default function MathCompetitionStudents2027() {
   return (
     <>
       <Head>
-        <title>Student Signup · 2026 Strive Math Competition</title>
+        <title>Student Signup · 2027 Strive Math Competition</title>
         <meta
           name="description"
-          content="Register for the 2026 Strive Math Competition, a friendly online mathematics competition for international school students in Singapore."
+          content="Register for the 2027 Strive Math Competition on Saturday 27 February 2027, a friendly online mathematics competition for international school students in Singapore, from Grade 4 to IB."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       <Nav />
 
-      <main className={`${styles.page} ${styles.studentPage}`}>
-        <section className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <h1 className={styles.heroTitle}>
-              <span className={styles.heroTitleLine}>Singapore-Wide Interschools</span>
-              <span className={styles.heroTitleLine}>Mathematics Competition</span>
-            </h1>
-            <p>A friendly interschools competition that tests mathematics mastery &amp; critical thinking through visual code &amp; innovative problems. Students, it&apos;s time to sharpen your skills, embrace problem-solving, and bring math to life through code!</p>
+      <main className={`${styles.page} ${styles.studentPage} ${s27.page}`}>
+        <section className={s27.heroBand}>
+          <div className={s27.heroSymbols} aria-hidden="true"><span>÷</span><span>π</span><span>+</span></div>
+          <div className={`${styles.hero} ${s27.hero}`}>
+            <div className={styles.heroCopy}>
+              <span className={s27.heroEyebrow}>Singapore-Wide Interschools</span>
+              <h1 className={`${styles.heroTitle} ${s27.heroTitle}`}>
+                <span className={`${styles.heroTitleLine} ${s27.heroTitleLine}`}>2027 Strive</span>
+                <span className={`${styles.heroTitleLine} ${s27.heroTitleLine}`}>Math Competition</span>
+              </h1>
+              <p className={s27.heroLead}>A friendly interschools competition that tests mathematics mastery &amp; critical thinking through visual code &amp; innovative problems. Students, it&apos;s time to sharpen your skills, embrace problem-solving, and bring math to life through code!</p>
 
-            <div className={styles.infoTableWrap}>
-              <dl className={styles.infoTable} aria-label="Competition facts">
-                {competitionFacts.map(([label, value]) => (
-                  <div className={styles.infoFact} key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <a className={`${styles.primaryButton} ${s27.registerButton}`} href={REGISTER_URL}>Register now →</a>
             </div>
 
-            <a className={styles.primaryButton} href={REGISTER_URL}>Register</a>
+            <div className={`${styles.heroVisual} ${s27.heroVisual}`}>
+              <Image
+                src="/images/math-competition-2026/competition-hero-report.png"
+                alt="Online math competition worksheet with a student performance report"
+                width={1672}
+                height={941}
+                priority
+              />
+            </div>
           </div>
 
-          <div className={styles.heroVisual}>
-            <Image
-              src="/images/math-competition-2026/competition-hero-report.png"
-              alt="Online math competition worksheet with a student performance report"
-              width={1672}
-              height={941}
-              priority
-            />
-          </div>
+          <dl className={s27.factsRow} aria-label="Competition facts">
+            {competitionFacts.map(([label, value]) => (
+              <div className={s27.factCard} key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section className={`${styles.section} ${styles.band}`}>
+        <section className={`${styles.section} ${styles.band} ${s27.afterHero}`}>
           <h2>How it works</h2>
           <table className={styles.processTable} aria-label="Student competition process">
             <tbody>
@@ -116,7 +125,7 @@ export default function MathCompetitionStudents() {
 
         <section className={`${styles.section} ${styles.agendaSection}`}>
           <div className={styles.sectionHeader}>
-            <h2>Competition Day Agenda <span>Saturday 5 September 2026</span></h2>
+            <h2>Competition Day Agenda <span>Saturday 27 February 2027</span></h2>
             <p>All times are in Singapore Time.</p>
           </div>
           <div className={styles.agenda}>
@@ -132,17 +141,23 @@ export default function MathCompetitionStudents() {
           <div className={styles.practiceCopy}>
             <span className={styles.eyebrow}>Practice access</span>
             <h2>Get access to practice questions</h2>
-            <p>Use the login details received on your sign up confirmation call to access your grade&apos;s practice questions on the Strive platform.</p>
+            <p>Practice questions are available from Grade 4 to IB. Use the login details received on your sign up confirmation call to access your grade&apos;s practice questions on the Strive platform.</p>
             <p className={styles.supportNote}>Need login help? Contact our team at <a href="tel:+6589204220">+65 8920 4220</a>.</p>
           </div>
           <div className={styles.gradeLinks} aria-label="Practice question links by grade">
-            {[4, 5, 6, 7, 8, 9].map(grade => <Link href={`/other/math-competition-2026/practice-access?grade=${grade}`} key={grade}>Grade {grade}</Link>)}
+            {practiceGrades.map(grade => <Link href={`/other/math-competition-2027/practice-access?grade=${grade}`} key={grade}>Grade {grade}</Link>)}
+            {comingSoonGrades.map(label => (
+              <span className={s27.gradeComingSoon} aria-disabled="true" key={label}>
+                {label}
+                <small>Coming soon</small>
+              </span>
+            ))}
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.ctaBand}`}>
-          <h2>Ready to compete?</h2>
-          <a className={styles.primaryButton} href={REGISTER_URL}>Register</a>
+        <section className={`${styles.section} ${styles.ctaBand} ${s27.ctaBand}`}>
+          <h2>Ready to compete? <span>Sat 27 Feb</span></h2>
+          <a className={styles.primaryButton} href={REGISTER_URL}>Register now →</a>
         </section>
 
         <section className={`${styles.section} ${styles.photoStrip}`} aria-label="Competition photos" tabIndex={0}>
@@ -166,11 +181,12 @@ export default function MathCompetitionStudents() {
           <div className={styles.faq}>
             <details><summary>What do I need to compete?</summary><p>A laptop and connection to the internet. You do not need to download any fancy programs for this competition.</p></details>
             <details><summary>How do we find out the winners?</summary><ul><li><strong>School Winner:</strong> Announced live on the Zoom call at the end of the competition.</li><li><strong>Individual Participants:</strong> While we do not name individual winners, all participants will receive a detailed performance report.</li></ul></details>
+            <details><summary>Which grades can take part?</summary><p>Students from Grade 4 all the way up to IB can take part. Every student sits a test matched to their grade.</p></details>
             <details><summary>Do I have to be good at math to compete?</summary><p>No! All levels of mathematics are welcome.</p></details>
             <details><summary>Where can we find practice papers?</summary><p><a href="#practice">Here</a> you can access the practice links for your grade.</p></details>
             <details><summary>Where does the competition happen?</summary><p>The competition takes place fully online via Google Meet.</p></details>
             <details><summary>What happens after signup?</summary><p>The Strive team will call to confirm entry, create the student&apos;s profile, and schedule the post-competition feedback call.</p></details>
-            <details><summary>Will students get a certificate?</summary><p>Certificates are available upon request! If you would like one, please contact us after the competition, and we will send it to you along with your personalized report and learning map.</p></details>
+            <details><summary>Will students get a certificate?</summary><p>Certificates are available upon request! If you would like one, please contact us after the competition, and we will send it to you along with your personalised report and learning map.</p></details>
           </div>
         </section>
       </main>

@@ -67,6 +67,9 @@ const nextConfig = {
       { source: '/paidpythongames-80', destination: '/other/paidpythongames-80', permanent: false },
       { source: '/paidpythongames-680', destination: '/other/paidpythongames-680', permanent: false },
 
+      // Math competition moved from the 2026 URLs to 2027 (keeps old posters, QR codes and emails working)
+      { source: '/other/math-competition-2026/:page(students|school|practice-access)', destination: '/other/math-competition-2027/:page', permanent: false },
+
       // Closed careers roles → careers landing
       ...closedCareerRedirects(),
     ]

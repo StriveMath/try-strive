@@ -1,0 +1,186 @@
+/* 2027 competition refresh — navy graph-paper hero, yellow highlights and
+   floating fact cards, matching the Feb 2027 poster. Layered on top of
+   MathCompetitionStudents.module.css (which still styles every other section). */
+
+.page {
+  --competition-yellow: #ffc83d;
+  --competition-hero-navy: #141b5c;
+}
+
+.heroBand {
+  position: relative;
+  padding-bottom: 72px;
+  color: #fff;
+  background-color: var(--competition-hero-navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.heroSymbols {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroSymbols span {
+  position: absolute;
+  font-size: 220px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.06);
+}
+
+.heroSymbols span:nth-child(1) { top: 40px; right: 4%; }
+.heroSymbols span:nth-child(2) { top: 70px; left: 46%; font-size: 150px; color: rgba(255, 200, 61, 0.12); }
+.heroSymbols span:nth-child(3) { bottom: -30px; right: 38%; font-size: 180px; }
+
+.hero {
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.heroBand .hero .heroEyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--competition-hero-navy);
+  background: var(--competition-yellow);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heroBand .hero h1.heroTitle {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.heroBand .hero h1.heroTitle .heroTitleLine { display: block; color: #fff; white-space: normal; }
+.heroBand .hero h1.heroTitle .heroTitleLine + .heroTitleLine { color: var(--competition-yellow); }
+
+.heroBand .hero .heroLead {
+  max-width: 620px;
+  color: #c9d2f5;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.heroBand .hero .heroVisual {
+  border: 6px solid rgba(255, 255, 255, 0.12);
+  background: #fff;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+}
+
+.heroBand .hero .registerButton {
+  margin-top: 28px;
+  min-height: 60px;
+  padding: 18px 40px;
+  font-size: 20px;
+  box-shadow: 0 10px 24px rgba(44, 129, 237, 0.4);
+}
+
+.heroBand .hero .studentLink {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+
+.heroBand .hero .studentLink:hover { color: var(--competition-hero-navy); background: #fff; }
+
+.factsRow {
+  position: relative;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto -150px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.factCard {
+  min-width: 0;
+  padding: 22px 12px;
+  border-radius: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(20, 27, 92, 0.16);
+}
+
+.factCard dt {
+  color: var(--competition-blue);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.factCard dd {
+  margin: 6px 0 0;
+  color: var(--competition-navy);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.afterHero { padding-top: 110px; }
+
+.gradeComingSoon {
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 10px;
+  border: 2px dashed var(--competition-line);
+  border-radius: 16px;
+  color: #8a8ba3;
+  background: var(--competition-subtle);
+  font-weight: 900;
+  text-align: center;
+  cursor: not-allowed;
+}
+
+.gradeComingSoon small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page .ctaBand {
+  background-color: var(--competition-hero-navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.ctaBand h2 span { color: var(--competition-yellow); }
+
+@media (max-width: 900px) {
+  .factsRow { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: -110px; }
+  .afterHero { padding-top: 140px; }
+  .heroSymbols span { font-size: 150px; }
+}
+
+@media (max-width: 620px) {
+  .heroBand { padding-bottom: 40px; }
+  .factsRow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 0; }
+  .factCard { padding: 16px 10px; }
+  .factCard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .factCard dd { font-size: 18px; }
+  .afterHero { padding-top: 24px; }
+  .heroBand .hero .heroLead { font-size: 17px; }
+  .heroSymbols { display: none; }
+}

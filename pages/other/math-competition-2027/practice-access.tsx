@@ -5,11 +5,11 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import styles from '@/styles/MathCompetitionPractice.module.css'
 
-const REGISTER_URL = 'https://airtable.com/appaYCParRb93bseW/pagj0osHIZNfSOXj9/form?prefill_Competition=Strive%27s%20Interschools%20Mathematics%20Competition%20-%20September%202026'
+const REGISTER_URL = 'https://airtable.com/appaYCParRb93bseW/pagj0osHIZNfSOXj9/form?prefill_Competition=Strive%27s%20Interschools%20Mathematics%20Competition%20-%20February%202027'
 const WHATSAPP_NUMBER = '6589204220'
 const VALID_GRADES = new Set(['4', '5', '6', '7', '8', '9'])
 
-export default function MathCompetitionPracticeAccess() {
+export default function MathCompetitionPracticeAccess2027() {
   const router = useRouter()
   const requestedGrade = typeof router.query.grade === 'string' ? router.query.grade : ''
   const grade = VALID_GRADES.has(requestedGrade) ? requestedGrade : ''
@@ -20,10 +20,10 @@ export default function MathCompetitionPracticeAccess() {
   return (
     <>
       <Head>
-        <title>Practice Question Access · 2026 Strive Math Competition</title>
+        <title>Practice Question Access · 2027 Strive Math Competition</title>
         <meta
           name="description"
-          content="Choose how to continue to access practice questions for the 2026 Strive Math Competition."
+          content="Choose how to continue to access practice questions for the 2027 Strive Math Competition."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
@@ -56,7 +56,7 @@ export default function MathCompetitionPracticeAccess() {
             </a>
           </div>
 
-          <Link className={styles.backLink} href="/other/math-competition-2026/students">← Back to the student competition page</Link>
+          <Link className={styles.backLink} href="/other/math-competition-2027/students">← Back to the student competition page</Link>
         </section>
       </main>
 

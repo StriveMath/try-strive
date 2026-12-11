@@ -5,18 +5,19 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import styles from '@/styles/MathCompetitionStudents.module.css'
 import schoolStyles from '@/styles/MathCompetitionSchools.module.css'
+import s27 from '@/styles/MathCompetition2027.module.css'
 
-const REGISTER_URL = 'mailto:lauren@strivemath.com?subject=Strive%20Mathematics%20Competition%20Entry&body=Dear%20Strive%20Team%2C%0D%0A%0D%0AI%20would%20like%20to%20enter%20my%20school%20to%20Strive%27s%20Mathematics%20Competition%20on%205%20September.%0D%0A%0D%0ASchool%20Name%3A%0D%0ASchool%20Contact%20Person%3A%0D%0ASchool%20Contact%20Details%3A'
+const REGISTER_URL = 'mailto:lauren@strivemath.com?subject=Strive%20Mathematics%20Competition%20Entry&body=Dear%20Strive%20Team%2C%0D%0A%0D%0AI%20would%20like%20to%20enter%20my%20school%20to%20Strive%27s%20Mathematics%20Competition%20on%2027%20February%202027.%0D%0A%0D%0ASchool%20Name%3A%0D%0ASchool%20Contact%20Person%3A%0D%0ASchool%20Contact%20Details%3A'
 
 const benefits = [
   ['A', 'Fully online', 'No venue, paper, or invigilation setup required. Students join from their own homes on their own devices.'],
   ['B', 'School recognition', 'Winning school and top 3 performers per school will be announced.'],
-  ['C', 'Detailed Results', 'At Strive, we believe in celebrating growth, not just numbers. After the competition, every student receives a personalized feedback packet, an in-depth report, and a certificate to honor their hard work.'],
+  ['C', 'Detailed Results', 'At Strive, we believe in celebrating growth, not just numbers. After the competition, every student receives a personalised feedback packet, an in-depth report, and a certificate to honour their hard work.'],
 ]
 
 const processSteps = [
   ['Register the school', <>Confirm participation and share your school contact details via email.</>],
-  ['Share student signup', <><strong>Our Part:</strong> The Strive Team will send you all the event details and materials.<br /><strong>Your Part:</strong> We ask schools to share the competition details and signup page with eligible families so students can register individually.</>],
+  ['Share student signup', <><strong>Our Part:</strong> The Strive Team will send you all the event details and materials.<br /><strong>Your Part:</strong> We ask schools to share the competition details and signup page with eligible families (Grade 4 to IB) so students can register individually.</>],
   ['Compete online', <>Students join the online competition. No venue, paper, or invigilation setup is required from the schools — Strive takes care of it all.</>],
   ['Celebrate results', <>Winners are recognised by grade and by school. Strive will reach out directly with your school&apos;s results.</>],
 ]
@@ -28,10 +29,11 @@ const photos = [
 ]
 
 const competitionFacts = [
-  ['Date', 'Sat 5 Sep'],
+  ['Date', 'Sat 27 Feb'],
   ['Time', '10:00am SGT'],
   ['Duration', '1.5 hours'],
   ['Format', 'Fully online'],
+  ['Grades', '4 to IB'],
 ]
 
 const winnerPosts = [
@@ -49,58 +51,60 @@ const winnerPosts = [
   },
 ]
 
-export default function MathCompetitionSchool() {
+export default function MathCompetitionSchool2027() {
   return (
     <>
       <Head>
-        <title>School Signup · 2026 Strive Math Competition</title>
+        <title>School Signup · 2027 Strive Math Competition</title>
         <meta
           name="description"
-          content="Register your school for the 2026 Strive Math Competition, a fully online mathematics competition for international schools in Singapore."
+          content="Register your school for the 2027 Strive Math Competition on Saturday 27 February 2027, a fully online mathematics competition for international schools in Singapore, from Grade 4 to IB."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       <Nav />
 
-      <main className={`${styles.page} ${schoolStyles.page}`}>
-        <section className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <h1 className={styles.heroTitle}>
-              <span className={styles.heroTitleLine}>Singapore-Wide Interschools</span>
-              <span className={styles.heroTitleLine}>Mathematics Competition</span>
-            </h1>
-            <p>A friendly interschools competition that tests mathematics mastery &amp; critical thinking through visual code &amp; innovative problems. Students, it&apos;s time to sharpen your skills, embrace problem-solving, and bring math to life through code!</p>
+      <main className={`${styles.page} ${schoolStyles.page} ${s27.page}`}>
+        <section className={s27.heroBand}>
+          <div className={s27.heroSymbols} aria-hidden="true"><span>÷</span><span>π</span><span>+</span></div>
+          <div className={`${styles.hero} ${s27.hero}`}>
+            <div className={styles.heroCopy}>
+              <span className={s27.heroEyebrow}>Singapore-Wide Interschools</span>
+              <h1 className={`${styles.heroTitle} ${s27.heroTitle}`}>
+                <span className={`${styles.heroTitleLine} ${s27.heroTitleLine}`}>2027 Strive</span>
+                <span className={`${styles.heroTitleLine} ${s27.heroTitleLine}`}>Math Competition</span>
+              </h1>
+              <p className={s27.heroLead}>A friendly interschools competition that tests mathematics mastery &amp; critical thinking through visual code &amp; innovative problems. Students, it&apos;s time to sharpen your skills, embrace problem-solving, and bring math to life through code!</p>
 
-            <div className={styles.infoTableWrap}>
-              <dl className={styles.infoTable} aria-label="Competition facts">
-                {competitionFacts.map(([label, value]) => (
-                  <div className={styles.infoFact} key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <div className={schoolStyles.heroActions}>
+                <a className={styles.primaryButton} href={REGISTER_URL}>Register your school →</a>
+                <Link className={`${schoolStyles.studentSignupLink} ${s27.studentLink}`} href="/other/math-competition-2027/students">Are you a student? Sign up here</Link>
+              </div>
             </div>
 
-            <div className={schoolStyles.heroActions}>
-              <a className={styles.primaryButton} href={REGISTER_URL}>Register your school</a>
-              <Link className={schoolStyles.studentSignupLink} href="/other/math-competition-2026/students">Are you a student? Sign up here</Link>
+            <div className={`${styles.heroVisual} ${s27.heroVisual}`}>
+              <Image
+                src="/images/math-competition-2026/competition-hero-report.png"
+                alt="Online math competition worksheet with a student performance report"
+                width={1672}
+                height={941}
+                priority
+              />
             </div>
           </div>
 
-          <div className={styles.heroVisual}>
-            <Image
-              src="/images/math-competition-2026/competition-hero-report.png"
-              alt="Online math competition worksheet with a student performance report"
-              width={1672}
-              height={941}
-              priority
-            />
-          </div>
+          <dl className={s27.factsRow} aria-label="Competition facts">
+            {competitionFacts.map(([label, value]) => (
+              <div className={s27.factCard} key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section className={`${styles.section} ${schoolStyles.aboutPanel}`}>
+        <section className={`${styles.section} ${schoolStyles.aboutPanel} ${s27.afterHero}`}>
           <div className={styles.sectionHeader}>
             <div className={schoolStyles.aboutTitle}>
               <span className={styles.eyebrow}>About Strive&apos;s competitions</span>
@@ -156,6 +160,7 @@ export default function MathCompetitionSchool() {
           <h2>FAQs</h2>
           <div className={styles.faq}>
             <details><summary>Does the school need to host the competition?</summary><p>No. The competition is run fully by Strive. All the school needs to do is share the sign up details with their school community.</p></details>
+            <details><summary>Which grades can take part?</summary><p>Students from Grade 4 all the way up to IB can take part. Every student sits a test matched to their grade.</p></details>
             <details><summary>Can students sign up before the school registers?</summary><p>The intended flow is school signup first, then student signup. This keeps school-level recognition clean.</p></details>
             <details><summary>What will schools receive after the competition?</summary><ul><li>In addition to the announcement of the winning school, each participating school will receive a list of their top-performing students along with a few detailed student performance reports.</li></ul></details>
             <details><summary>Do parents need to attend the talk?</summary><p>The parent talk is completely optional. Held after the competition, this session will discuss math education in the digital age, the core philosophy behind our competition design, and an overview of how the students performed.</p></details>

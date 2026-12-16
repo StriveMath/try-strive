@@ -12,7 +12,7 @@ const REGISTER_URL = 'mailto:lauren@strivemath.com?subject=Strive%20Mathematics%
 const benefits = [
   ['A', 'Fully online', 'No venue, paper, or invigilation setup required. Students join from their own homes on their own devices.'],
   ['B', 'School recognition', 'Winning school and top 3 performers per school will be announced.'],
-  ['C', 'Detailed Results', 'At Strive, we believe in celebrating growth, not just numbers. After the competition, every student receives a personalised feedback packet, an in-depth report, and a certificate to honour their hard work.'],
+  ['C', 'School overview results', 'At Strive, we believe in celebrating growth, not just numbers. After the competition, every student receives a personalised feedback packet, an in-depth report, and a certificate to honour their hard work.'],
 ]
 
 const processSteps = [
@@ -63,7 +63,8 @@ export default function MathCompetitionSchool2027() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
-      <Nav />
+      {/* Top bar (courses / Try a class) is hidden on this page only — remove `hidden` to show it again */}
+      <Nav hidden />
 
       <main className={`${styles.page} ${schoolStyles.page} ${s27.page}`}>
         <section className={s27.heroBand}>

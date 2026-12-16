@@ -16,7 +16,12 @@ function ChevronDown({ open }: { open: boolean }) {
   )
 }
 
-export default function Nav() {
+type NavProps = {
+  /** Hide the top bar on this page without removing it from the site (e.g. focused landing pages). */
+  hidden?: boolean
+}
+
+export default function Nav({ hidden = false }: NavProps = {}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [coursesOpen, setCoursesOpen] = useState(false)
   const [everythingOpen, setEverythingOpen] = useState(false)
@@ -60,6 +65,8 @@ export default function Nav() {
     setEverythingOpen(false)
     setMobileOpen(false)
   }
+
+  if (hidden) return null
 
   return (
     <nav ref={navRef} style={{ transform: navHidden ? 'translateY(-100%)' : 'translateY(0)' }}>

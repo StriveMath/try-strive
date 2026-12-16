@@ -71,7 +71,8 @@ export default function MathCompetitionStudents2027() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
-      <Nav />
+      {/* Top bar (courses / Try a class) is hidden on this page only — remove `hidden` to show it again */}
+      <Nav hidden />
 
       <main className={`${styles.page} ${styles.studentPage} ${s27.page}`}>
         <section className={s27.heroBand}>

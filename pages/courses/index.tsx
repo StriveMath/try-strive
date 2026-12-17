@@ -20,7 +20,7 @@ export default function CoursesIndex() {
     <>
       <Head>
         <title>Courses — Strive</title>
-        <meta name="description" content="Strive offers 1-on-1 online courses in Mathematics and AI Coding for students in Singapore and worldwide." />
+        <meta name="description" content="Strive offers 1-on-1 online courses in Mathematics, Coding and AI Coding for students in Singapore and worldwide." />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
@@ -31,7 +31,7 @@ export default function CoursesIndex() {
           <div>
             <h1 style={sectionHeadingStyle}>Our Courses</h1>
             <div className="courses-grid">
-              <a href="https://www.strivemath.com/" target="_blank" rel="noopener noreferrer" className="course-card">
+              <a href="/courses/coding" className="course-card">
                 <div className="course-card-left">
                   <div className="course-icon">🧑‍💻</div>
                   <h2 className="course-title">Coding</h2>

@@ -1,8 +1,8 @@
 import Head from 'next/head'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 // Sign Up Now → Stripe; Ask a Question → WhatsApp to Lauren.
 // Use our own IB-style questions only; IB past papers are IB copyright.
@@ -22,6 +22,7 @@ const ogImage = 'https://images.strivemath.com/images/social/og-ib-math-bootcamp
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: '100 Most Common IB Math Exam Questions Bootcamp',
   description: 'An 8-hour, 1-on-1 online holiday bootcamp for IB Diploma math students preparing for school tests and final exams. Covers the 100 most common IB exam question types across all five IB math topics, with markscheme technique and GDC skills.',
   provider: {
@@ -31,6 +32,8 @@ const courseJsonLd = {
     url: 'https://www.strivemath.com',
   },
   url: pageUrl,
+  // Price as shown on the page
+  offers: { '@type': 'Offer', category: 'Paid', price: '680', priceCurrency: 'SGD', description: '8 hours of 1-on-1 classes, diagnostic, materials and parent report included' },
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'online',
@@ -89,8 +92,8 @@ export default function IbMathExamQuestionsBootcamp() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Holiday Bootcamps', path: '/courses/holiday-bootcamps' }, { name: 'IB Math Exam Questions', path: '/courses/holiday-bootcamps/ib-math-exam-questions-bootcamp' }]} />
       <Nav />
 
       <main>

@@ -89,7 +89,7 @@ export default function Nav({ hidden = false }: NavProps = {}) {
             {coursesOpen && (
               <div className="nav-dropdown-menu">
                 <span className="nav-dropdown-heading">All courses:</span>
-                <a href="https://www.strivemath.com" onClick={closeAll}>Coding</a>
+                <a href="/courses/coding" onClick={closeAll}>Coding</a>
                 <Link href="/courses/math" onClick={closeAll}>Mathematics</Link>
                 <Link href="/courses/ai-coding" onClick={closeAll}>AI Coding</Link>
                 <Link href="/courses/holiday-bootcamps" onClick={closeAll}>Holiday Bootcamps</Link>
@@ -142,7 +142,7 @@ export default function Nav({ hidden = false }: NavProps = {}) {
       {/* Mobile menu — single flat list */}
       <div className={`nav-mobile-menu${mobileOpen ? ' open' : ''}`} aria-hidden={!mobileOpen}>
         <ul>
-          <li><a href="https://www.strivemath.com" onClick={closeAll}>Coding</a></li>
+          <li><a href="/courses/coding" onClick={closeAll}>Coding</a></li>
           <li><Link href="/courses/math" onClick={closeAll}>Mathematics</Link></li>
           <li><Link href="/courses/ai-coding" onClick={closeAll}>AI Coding</Link></li>
           <li><Link href="/courses/holiday-bootcamps" onClick={closeAll}>Holiday Bootcamps</Link></li>

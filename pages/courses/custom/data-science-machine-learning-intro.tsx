@@ -55,7 +55,10 @@ export default function AdvancedAICourse() {
       <Head>
         <title>Advanced AI &amp; Machine Learning Course — Strive</title>
         <meta name="description" content="Advanced 1-on-1 AI and machine learning course for students aged 10–18. Deep dive into neural networks, deep learning, and reinforcement learning through hands-on projects." />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />      </Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {/* Not sold or promoted: kept live only to send to parents who ask. Out of the sitemap too. */}
+        <meta name="robots" content="noindex" />
+      </Head>
 
       <Nav />
 

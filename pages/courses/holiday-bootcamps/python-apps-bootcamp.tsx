@@ -1,9 +1,9 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 const trialUrl = 'https://www.strivemath.com/?show_form=true&plan=navbar'
 const stripeUrl = 'https://book.stripe.com/9AQ02T22m2L57Ha9Bk'
@@ -18,6 +18,7 @@ const pageUrl = 'https://www.strivemath.com/courses/holiday-bootcamps/python-app
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: 'Python App & Game Development Bootcamp',
   description: 'An 8-session, 1-on-1 online holiday bootcamp for ages 8–18. Students build real apps and games from scratch in Python, covering GUI elements, data models, and navigation, and leave with a portfolio project.',
   provider: {
@@ -27,6 +28,8 @@ const courseJsonLd = {
     url: 'https://www.strivemath.com',
   },
   url: pageUrl,
+  // Price as shown on the page
+  offers: { '@type': 'Offer', category: 'Paid', price: '680', priceCurrency: 'SGD', description: '8 1-on-1 classes and completion certificate included' },
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'online',
@@ -80,8 +83,8 @@ export default function MakePythonApps() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Holiday Bootcamps', path: '/courses/holiday-bootcamps' }, { name: 'Python App & Game Development', path: '/courses/holiday-bootcamps/python-apps-bootcamp' }]} />
       <Nav />
 
       <main>

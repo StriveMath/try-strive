@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 const trialUrl = 'https://www.strivemath.com/?show_form=true&plan=navbar'
 const IMAGES_BASE = 'https://images.strivemath.com'
@@ -96,8 +96,8 @@ export default function HolidayBootcampsLanding({ variant = 'all' }: { variant?:
         <meta name="twitter:description" content={v.description} />
         <meta name="twitter:image" content={imageUrl} />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Holiday Bootcamps', path: '/courses/holiday-bootcamps' }]} />
       <Nav />
 
       <main>

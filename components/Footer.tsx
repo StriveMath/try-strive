@@ -39,6 +39,7 @@ export default function Footer() {
             </ListHeader>
             <Link href={'https://www.strivemath.com'} color={'#8789BA'} fontWeight={'normal'}>Home</Link>
             <Link href={'https://www.strivemath.com/about'} color={'#8789BA'} fontWeight={'normal'}>About Us</Link>
+            <Link as={NextLink} href={'/courses'} color={'#8789BA'} fontWeight={'normal'}>Courses</Link>
             <Link as={NextLink} href={'/other/careers/teach-at-strive'} color={'#8789BA'} fontWeight={'normal'}>Teach At Strive</Link>
             <Link href={'https://www.strivemath.com/toy'} color={'#8789BA'} fontWeight={'normal'}>Student Toy</Link>
             <Link as={NextLink} href={'/other/careers'} color={'#8789BA'} fontWeight={'normal'}>Careers</Link>

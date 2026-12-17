@@ -1,5 +1,6 @@
 import Head from 'next/head'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 
 const contactEmail = 'CCA@strivemath.com'
@@ -16,6 +17,7 @@ export default function CCAIndex() {
         <meta property="og:description" content="Weekly coding and math CCA programmes for international schools in Singapore. Strive supplies the teacher, curriculum, laptops and platform." />
       </Head>
 
+      <BreadcrumbSchema items={[{ name: 'CCA', path: '/courses/cca' }]} />
       <Nav />
 
       <main className="cca2">

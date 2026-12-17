@@ -1,9 +1,9 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 const trialUrl = 'https://calendly.com/strive-trial-class/try-a-math-class'
 const pageTitle = '1-on-1 Math Classes for Kids in Singapore — Strive'
@@ -13,6 +13,7 @@ const pageUrl = 'https://www.strivemath.com/courses/math'
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: '1-on-1 Math Tutoring',
   description: "Live, online, private math tutoring for students in grades 3 to 12. Each student works with the same teacher every week through Strive's math platform, with lesson plans aligned to IB (PYP, MYP and DP), IGCSE, and Singapore curriculum requirements and a written progress report after every session.",
   provider: {
@@ -22,6 +23,11 @@ const courseJsonLd = {
     url: 'https://www.strivemath.com',
   },
   url: pageUrl,
+  // Prices as shown in the page FAQ
+  offers: [
+    { '@type': 'Offer', category: 'Paid', price: '80', priceCurrency: 'SGD', description: 'Per hour, all grades and curricula except IB Diploma' },
+    { '@type': 'Offer', category: 'Paid', price: '85', priceCurrency: 'SGD', description: 'Per hour, IB Diploma math' },
+  ],
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'online',
@@ -78,8 +84,8 @@ export default function MathClasses() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Math', path: '/courses/math' }]} />
       <Nav />
 
       <main>

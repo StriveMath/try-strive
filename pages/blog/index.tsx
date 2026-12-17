@@ -2,6 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import { ORG_ID } from '@/components/OrganizationSchema'
 import { GetStaticProps } from 'next'
 import fs from 'fs'
 import path from 'path'
@@ -38,11 +39,7 @@ export default function BlogIndex({ posts }: BlogIndexProps) {
               name: 'Strive Blog',
               description: 'Tips, guides and learning resources for maths and AI-first software development.',
               url: 'https://www.strivemath.com/blog',
-              publisher: {
-                '@type': 'Organization',
-                name: 'Strive',
-                url: 'https://www.strivemath.com',
-              },
+              publisher: { '@id': ORG_ID },
             }),
           }}
         />

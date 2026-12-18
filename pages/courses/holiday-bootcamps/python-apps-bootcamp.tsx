@@ -12,7 +12,7 @@ const WHATSAPP_NUMBER = '6589204220'
 const askMessage = "Hi Lauren! I have a question about the Python App & Game Development Bootcamp."
 const askUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(askMessage)}`
 const pageTitle = 'Python App & Game Development Bootcamp — Strive'
-const pageDescription = '8-session 1-on-1 Python bootcamp for ages 8–18. Build real apps and games — Flappy Bird, puzzle apps, and more. SGD 680.'
+const pageDescription = '8-session 1-on-1 Python bootcamp for ages 8–16. Build real apps and games — Flappy Bird, puzzle apps, and more. SGD 680.'
 const pageUrl = 'https://www.strivemath.com/courses/holiday-bootcamps/python-apps-bootcamp'
 
 const courseJsonLd = {
@@ -20,7 +20,7 @@ const courseJsonLd = {
   '@type': 'Course',
   '@id': `${pageUrl}#course`,
   name: 'Python App & Game Development Bootcamp',
-  description: 'An 8-session, 1-on-1 online holiday bootcamp for ages 8–18. Students build real apps and games from scratch in Python, covering GUI elements, data models, and navigation, and leave with a portfolio project.',
+  description: 'An 8-session, 1-on-1 online holiday bootcamp for ages 8–16. Students build real apps and games from scratch in Python, covering GUI elements, data models, and navigation, and leave with a portfolio project.',
   provider: {
     '@type': 'EducationalOrganization',
     '@id': 'https://www.strivemath.com/#organization',
@@ -90,7 +90,7 @@ export default function MakePythonApps() {
       <main>
         {/* HERO */}
         <header className="hero hero-bootcamp">
-          <div className="hero-tag">8 Classes · Ages 8–18 · Online · Most Popular</div>
+          <div className="hero-tag">8 Classes · Ages 8–16 · Online · Most Popular</div>
           <h1>
             Python App &amp;<br />
             <span className="gradient-text">Game Dev</span>
@@ -113,7 +113,7 @@ export default function MakePythonApps() {
               <span className="hero-stat-label">Real Projects Built</span>
             </div>
             <div className="hero-stat">
-              <span className="hero-stat-value">8–18</span>
+              <span className="hero-stat-value">8–16</span>
               <span className="hero-stat-label">Ages</span>
             </div>
             <div className="hero-stat">
@@ -134,7 +134,7 @@ export default function MakePythonApps() {
             </p>
             <div className="course-info-strip">
               <span className="course-info-chip">📚 All Levels</span>
-              <span className="course-info-chip">👥 Ages 8–18</span>
+              <span className="course-info-chip">👥 Ages 8–16</span>
               <span className="course-info-chip">🧑‍🏫 1 Student · 1 Teacher</span>
               <span className="course-info-chip">🌐 Fully Online</span>
               <span className="course-info-chip">💰 SGD 680</span>
@@ -295,7 +295,7 @@ export default function MakePythonApps() {
             <span className="section-tag">Requirements</span>
             <h2 className="section-title">What you need to get started</h2>
             <ul className="track-list" style={{ fontSize: '15px', lineHeight: 1.7, marginTop: '24px' }}>
-              <li>Ages 8–18</li>
+              <li>Ages 8–16</li>
               <li>Comfortable with using a mouse and trackpad</li>
             </ul>
             <div style={{ marginTop: '36px', display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
@@ -319,7 +319,7 @@ export default function MakePythonApps() {
             <a href={stripeUrl} className="btn-primary" style={{ fontSize: '18px', padding: '18px 44px' }} target="_blank" rel="noopener noreferrer">Sign Up Now</a>
             <a href={askUrl} className="btn-outline-white" style={{ fontSize: '18px', padding: '16px 40px' }} target="_blank" rel="noopener noreferrer">Ask a Question</a>
           </div>
-          <p className="cta-note">8 Classes · 1-on-1 · Ages 8–18 · Python · Online</p>
+          <p className="cta-note">8 Classes · 1-on-1 · Ages 8–16 · Python · Online</p>
         </section>
       </main>
 

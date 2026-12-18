@@ -27,6 +27,13 @@ const STATIC_URLS = [
   '/other/careers/teach-at-strive',
 ]
 
+// Last content change per page, from git (scripts/generate-sitemap-lastmod.mjs; re-run it when you
+// change a course, /other or careers page). Blog posts use their frontmatter dates instead.
+function readLastmod(): Record<string, string> {
+  const file = path.join(process.cwd(), 'content', 'sitemap-lastmod.json')
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
+}
+
 interface UrlEntry {
   loc: string
   lastmod?: string
@@ -37,7 +44,7 @@ function getBlogUrls(): UrlEntry[] {
   const postsDir = path.join(process.cwd(), 'content', 'blog')
   if (!fs.existsSync(postsDir)) return []
 
-  const urls: UrlEntry[] = [{ loc: '/blog' }]
+  const posts: UrlEntry[] = []
   const files = fs.readdirSync(postsDir).filter(f => f.endsWith('.mdx'))
 
   for (const file of files) {
@@ -45,18 +52,24 @@ function getBlogUrls(): UrlEntry[] {
     const { data: frontmatter } = matter(raw)
     const slug = file.replace(/\.mdx$/, '')
     const lastmod = frontmatter.updatedDate || frontmatter.date
-    urls.push({ loc: `/blog/${slug}`, lastmod })
+    posts.push({ loc: `/blog/${slug}`, lastmod })
   }
 
-  return urls
+  // The listing page changes whenever its newest post does
+  const newest = posts
+    .map(p => p.lastmod)
+    .filter((d): d is string => Boolean(d))
+    .sort((a, b) => new Date(b).getTime() - new Date(a).getTime())[0]
+
+  return [{ loc: '/blog', lastmod: newest }, ...posts]
 }
 
 // Mirrors the getStaticPaths + Active-status filter in pages/other/careers/[slug].tsx
-function getCareerUrls(): UrlEntry[] {
+function getCareerUrls(lastmod: Record<string, string>): UrlEntry[] {
   const rolesDir = path.join(process.cwd(), 'content', 'careers')
   if (!fs.existsSync(rolesDir)) return []
 
-  const urls: UrlEntry[] = [{ loc: '/other/careers' }]
+  const urls: UrlEntry[] = [{ loc: '/other/careers', lastmod: lastmod['/other/careers'] }]
   const files = fs.readdirSync(rolesDir).filter(f => f.endsWith('.mdx') || f.endsWith('.md'))
 
   for (const file of files) {
@@ -64,18 +77,19 @@ function getCareerUrls(): UrlEntry[] {
     const { data: frontmatter } = matter(raw)
     if (frontmatter.status !== 'Active') continue
     const slug = file.replace(/\.(mdx|md)$/, '')
-    urls.push({ loc: `/other/careers/${slug}` })
+    urls.push({ loc: `/other/careers/${slug}`, lastmod: lastmod[`/other/careers/${slug}`] })
   }
 
   return urls
 }
 
 function buildSitemapXml(): string {
+  const lastmod = readLastmod()
   const urls: UrlEntry[] = [
-    ...COURSE_URLS.map(loc => ({ loc })),
-    ...STATIC_URLS.map(loc => ({ loc })),
+    ...COURSE_URLS.map(loc => ({ loc, lastmod: lastmod[loc] })),
+    ...STATIC_URLS.map(loc => ({ loc, lastmod: lastmod[loc] })),
     ...getBlogUrls(),
-    ...getCareerUrls(),
+    ...getCareerUrls(lastmod),
   ]
 
   const body = urls

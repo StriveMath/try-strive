@@ -72,6 +72,8 @@ export default function RolePage({ source, frontmatter }: RolePageProps) {
         <title>{`${frontmatter.title} — Strive Careers`}</title>
         <meta name="description" content={frontmatter.description} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {/* Filled roles stay reachable for past applicants but are kept out of search (also left out of sitemap-content.xml) */}
+        {!isAccepting && <meta name="robots" content="noindex" />}
       </Head>
 
       <Nav />

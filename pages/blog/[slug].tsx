@@ -13,6 +13,8 @@ import { MDXRemote, MDXRemoteSerializeResult } from 'next-mdx-remote'
 import { serialize } from 'next-mdx-remote/serialize'
 import YouTubeEmbed from '@/components/blog/YouTubeEmbed'
 import CodeEmbed from '@/components/blog/CodeEmbed'
+import SocialImage, { DEFAULT_SOCIAL_IMAGE } from '@/components/SocialImage'
+import { AUTHORS, AuthorKey, DEFAULT_AUTHOR } from '@/components/blog/authors'
 
 function BlogImage({ src, alt, title }: { src?: string; alt?: string; title?: string }) {
   if (title) {
@@ -68,6 +70,7 @@ interface Frontmatter {
   coverImage?: string
   faqs?: FAQ[]
   course?: CoursePath
+  author?: AuthorKey
 }
 
 interface BlogPostProps {
@@ -85,6 +88,7 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
   const relatedCoursePath: CoursePath =
     frontmatter.course && frontmatter.course in RELATED_COURSES ? frontmatter.course : DEFAULT_COURSE
   const relatedCourse = RELATED_COURSES[relatedCoursePath]
+  const author = AUTHORS[frontmatter.author && frontmatter.author in AUTHORS ? frontmatter.author : DEFAULT_AUTHOR]
 
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -94,7 +98,8 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
     datePublished: publishDate.toISOString(),
     dateModified: modifiedDate.toISOString(),
     url: `https://www.strivemath.com/blog/${slug}`,
-    author: { '@type': 'Organization', '@id': ORG_ID, name: 'Strive Math', url: 'https://www.strivemath.com' },
+    // Structured data only: the author is deliberately not shown on the page
+    author,
     publisher: { '@id': ORG_ID },
   }
   if (frontmatter.coverImage) jsonLd.image = `${IMAGES_BASE}${frontmatter.coverImage}`
@@ -110,9 +115,6 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />
         <meta property="og:description" content={frontmatter.description} />
-        {frontmatter.coverImage && (
-          <meta property="og:image" content={`${IMAGES_BASE}${frontmatter.coverImage}`} />
-        )}
         <meta property="article:published_time" content={publishDate.toISOString()} />
         {frontmatter.updatedDate && (
           <meta property="article:modified_time" content={modifiedDate.toISOString()} />
@@ -141,6 +143,10 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
           />
         )}
       </Head>
+      {/* Covers vary in size, so no width/height; _app.tsx skips its default image on this page */}
+      {frontmatter.coverImage
+        ? <SocialImage url={`${IMAGES_BASE}${frontmatter.coverImage}`} alt={frontmatter.title} />
+        : <SocialImage {...DEFAULT_SOCIAL_IMAGE} />}
 
       <BreadcrumbSchema items={[{ name: 'Blog', path: '/blog' }, { name: frontmatter.title, path: `/blog/${slug}` }]} />
       <Nav />

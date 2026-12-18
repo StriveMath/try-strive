@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import { AUTHORS } from '@/components/blog/authors'
 
 export const ORG_ID = 'https://www.strivemath.com/#organization'
 
@@ -13,7 +14,8 @@ const ORGANIZATION_JSON_LD = {
   // Served from this repo's public/images at a fixed URL (unlike frontend's hashed /_next/static logo).
   logo: 'https://www.strivemath.com/images/Strive_Logo_-_Blue_-_no_background.png',
   description: 'Strive Math teaches math and coding to children in live, 1-on-1 online classes.',
-  founder: { '@type': 'Person', name: 'Pulkit Agarwal' },
+  // Same Person (and @id) as the default blog post author
+  founder: AUTHORS['pulkit-agarwal'],
   address: { '@type': 'PostalAddress', addressCountry: 'SG' },
   areaServed: ['SG', 'AE', 'HK'],
   sameAs: [

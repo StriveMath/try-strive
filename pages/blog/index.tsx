@@ -61,7 +61,7 @@ export default function BlogIndex({ posts }: BlogIndexProps) {
               <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-post-card">
                 {post.coverImage && (
                   <div className="blog-card-cover">
-                    <img src={post.coverImage} alt="" />
+                    <img src={post.coverImage} alt={post.title} />
                   </div>
                 )}
                 <time dateTime={post.date} className="blog-post-date">

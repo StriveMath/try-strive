@@ -87,10 +87,10 @@ export default function HolidayBootcampsLanding({ variant = 'all' }: { variant?:
         <meta property="og:title" content={v.title} />
         <meta property="og:description" content={v.description} />
         <meta property="og:url" content={v.url} />
-        <meta property="og:image" content={imageUrl} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={v.imageAlt} />
+        <meta property="og:image" content={imageUrl} key="og:image" />
+        <meta property="og:image:width" content="1200" key="og:image:width" />
+        <meta property="og:image:height" content="630" key="og:image:height" />
+        <meta property="og:image:alt" content={v.imageAlt} key="og:image:alt" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={v.title} />
         <meta name="twitter:description" content={v.description} />

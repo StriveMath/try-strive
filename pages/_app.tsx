@@ -3,6 +3,7 @@ import { ChakraProvider, extendTheme } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
 import OrganizationSchema from '@/components/OrganizationSchema'
+import SocialImage, { DEFAULT_SOCIAL_IMAGE } from '@/components/SocialImage'
 import '../styles/globals.css'
 
 // Minimal theme: fonts + core brand colors only.
@@ -38,6 +39,8 @@ export default function App({ Component, pageProps }: AppProps) {
         </Head>
       )}
       {isContentPath && <OrganizationSchema />}
+      {/* Blog posts set their own cover image (different sizes), so the default's width/height must not apply there */}
+      {isContentPath && router.pathname !== '/blog/[slug]' && <SocialImage {...DEFAULT_SOCIAL_IMAGE} />}
       <Component {...pageProps} />
     </ChakraProvider>
   )

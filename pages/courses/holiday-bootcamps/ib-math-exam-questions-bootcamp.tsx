@@ -79,10 +79,10 @@ export default function IbMathExamQuestionsBootcamp() {
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Strive IB Math Bootcamp: master the most-tested questions, 1-on-1 online, IB Diploma" />
+        <meta property="og:image" content={ogImage} key="og:image" />
+        <meta property="og:image:width" content="1200" key="og:image:width" />
+        <meta property="og:image:height" content="630" key="og:image:height" />
+        <meta property="og:image:alt" key="og:image:alt" content="Strive IB Math Bootcamp: master the most-tested questions, 1-on-1 online, IB Diploma" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />

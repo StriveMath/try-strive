@@ -235,7 +235,7 @@ Remark wraps image tags in `<p>` at AST build time. When `BlogImage` renders a `
 ### SEO / structured data
 
 - Blog listing page: Schema.org `Blog` JSON-LD
-- Blog post pages: Schema.org `BlogPosting` JSON-LD with `datePublished`, `dateModified`, `image`, `keywords`, and a `Person` author (Pulkit by default, sharing his `@id` with the organisation's `founder`). The author is deliberately not shown on the page. Only set `updatedDate` when the article text meaningfully changes — template changes (e.g. the related-course box) don't count.
+- Blog post pages: Schema.org `BlogPosting` JSON-LD with `datePublished`, `dateModified`, `image`, `keywords`, and a `Person` author (Pulkit by default, sharing his `@id` with the organisation's `founder`). The author is deliberately not shown on the page. Rule for `updatedDate`: if the article text readers see changes (a new paragraph, a corrected fact, an added link with new copy), set it to that day; if only the template or code around the article changes (e.g. the related-course box, structured data), don't. Never bump dates on many posts at once without a visible change.
 - OG tags: `article:published_time`, `article:modified_time`, one `article:tag` per tag
 
 ---

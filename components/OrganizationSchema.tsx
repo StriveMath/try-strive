@@ -20,6 +20,7 @@ const ORGANIZATION_JSON_LD = {
     'https://www.linkedin.com/company/strivemath/',
     'https://www.facebook.com/Strivemath',
     'https://www.youtube.com/c/Strivemath',
+    'https://strivemath.org/about-us',
     'https://trinket.strivemath.org/about',
   ],
 }

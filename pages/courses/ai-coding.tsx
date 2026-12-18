@@ -2,9 +2,9 @@ import { useState, useRef } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 const trialUrl = 'https://www.strivemath.com/?show_form=true&plan=navbar'
 const pageTitle = 'AI Coding for Kids | Strive Math'
@@ -14,6 +14,7 @@ const pageUrl = 'https://www.strivemath.com/courses/ai-coding'
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: '1-on-1 AI Coding Classes',
   description: 'Live, private, 1-on-1 AI-assisted software development classes for students aged 10 to 18 who already have coding fundamentals. Students use industry-standard AI coding tools to design, build, and deploy a real full-stack web application with user accounts, a database, and payment integration.',
   provider: {
@@ -159,8 +160,8 @@ export default function AiFirstCoding() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'AI Coding', path: '/courses/ai-coding' }]} />
       <Nav />
 
       <main>

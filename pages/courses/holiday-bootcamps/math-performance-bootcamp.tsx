@@ -1,9 +1,9 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 const trialUrl = 'https://calendly.com/strive-trial-class/try-a-math-class'
 const stripeUrl = 'https://buy.stripe.com/3cIdR899Zg3r3Ay6mG93y1v'
@@ -18,6 +18,7 @@ const pageUrl = 'https://www.strivemath.com/courses/holiday-bootcamps/math-perfo
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: 'Math Performance Bootcamp',
   description: 'An 8-hour, 1-on-1 online holiday bootcamp for high-achieving math students who find school math unchallenging. Covers Olympiad-level problem solving and competition preparation, with a diagnostic benchmark of the student’s standing globally.',
   provider: {
@@ -27,6 +28,8 @@ const courseJsonLd = {
     url: 'https://www.strivemath.com',
   },
   url: pageUrl,
+  // Price as shown on the page
+  offers: { '@type': 'Offer', category: 'Paid', price: '640', priceCurrency: 'SGD', description: '8 1-on-1 classes, diagnostic assessment and completion certificate included' },
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'online',
@@ -84,8 +87,8 @@ export default function MathPerformance() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Holiday Bootcamps', path: '/courses/holiday-bootcamps' }, { name: 'Math Performance', path: '/courses/holiday-bootcamps/math-performance-bootcamp' }]} />
       <Nav />
 
       <main>

@@ -11,7 +11,6 @@ const COURSE_URLS = [
   '/courses/math',
   '/courses/ai-coding',
   '/courses/cca',
-  '/courses/custom/data-science-machine-learning-intro',
   '/courses/holiday-bootcamps',
   '/courses/holiday-bootcamps/ai-coding-intro-bootcamp',
   '/courses/holiday-bootcamps/ai-coding-advanced-bootcamp',

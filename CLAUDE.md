@@ -39,6 +39,21 @@ This does **not** apply to:
 
 ---
 
+## Git, branches, commits and PRs
+
+These follow the main Strive repo's conventions (Notion: "Strive Conventions from Strive Repo"), so Strive engineers can review this repo without learning a new process.
+
+- **Never commit to `main`.** Always work on a branch and open a PR.
+- **Branch names start with the ticket:** `ENG-####-short-description`, e.g. `ENG-2789-seo-h3-h5`. No ticket? Ask for one; never invent a number.
+- **Commits use conventional commits:** `type(scope): subject`, e.g. `feat(seo): add breadcrumb markup to bootcamp pages`. Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `style`, `revert`. The ticket number goes on the PR title, not the commit.
+- **PR titles name the user-visible outcome and the ticket**, no trailing period, e.g. `fix(blog): stop cover images stretching on mobile (ENG-1234)`. PRs are squash-merged, so the PR title becomes the commit on `main`. Large tickets are split into numbered phase PRs: `ENG-2789 phase 1: …`.
+- **PR body:** a `## Summary` (one or two sentences on what was wrong and why it mattered, then bullets with a bold lead-in per change) and a `## Test plan` checklist. Tick `[x]` only for steps actually run; leave reviewer steps unticked.
+- **Unfinished work goes up as a Draft PR**, so it can't be merged by accident.
+
+**Code style stays as this repo already does it**, even where the Strive repo differs: single quotes, no semicolons, PascalCase component file names (`Nav.tsx`) and default exports. Consistency within this repo beats matching Strive file by file. For new code where this repo has no established pattern, prefer the Strive convention unless it conflicts with the task's requirements.
+
+---
+
 ## Directory structure
 
 ```
@@ -185,6 +200,7 @@ description: "..."              # required — used in meta description and list
 tags: ["tag-one", "tag-two"]    # optional — shown as pill badges
 updatedDate: "2024-06-01"       # optional — shown as "Updated" date; drives dateModified in JSON-LD
 coverImage: "/images/blog/slug/cover.jpg"  # optional but expected — shown on listing card and top of post
+course: "/courses/coding"      # optional — "Related course" box after the post: /courses/math (default), /courses/coding or /courses/ai-coding
 ```
 
 ### Images

@@ -1,8 +1,8 @@
 import Head from 'next/head'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 // Sign Up Now → Stripe; Ask a Question → WhatsApp to Lauren.
 const trialUrl = 'https://calendly.com/strive-trial-class/try-a-math-class'
@@ -19,6 +19,7 @@ const pageUrl = 'https://www.strivemath.com/courses/holiday-bootcamps/100-most-d
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: '100 Most Difficult Math Questions Bootcamp',
   description: 'An 8-hour, 1-on-1 online holiday bootcamp for strong or ambitious students. A curated bank of 100 hard problems, grouped by topic and problem-solving strategy, with a placement diagnostic, a progress tracker and a parent report.',
   provider: {
@@ -28,6 +29,8 @@ const courseJsonLd = {
     url: 'https://www.strivemath.com',
   },
   url: pageUrl,
+  // Price as shown on the page
+  offers: { '@type': 'Offer', category: 'Paid', price: '640', priceCurrency: 'SGD', description: '8 hours of 1-on-1 classes, diagnostic, 100-question bank and parent report included' },
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'online',
@@ -85,8 +88,8 @@ export default function MostDifficultMathQuestionsBootcamp() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Holiday Bootcamps', path: '/courses/holiday-bootcamps' }, { name: '100 Most Difficult Math Questions', path: '/courses/holiday-bootcamps/100-most-difficult-math-questions-bootcamp' }]} />
       <Nav />
 
       <main>

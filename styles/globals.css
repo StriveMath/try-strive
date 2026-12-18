@@ -2086,6 +2086,29 @@ footer p {
 .blog-prose-body li { margin-bottom: 8px; }
 .blog-prose-body a { color: var(--accent-purple); }
 .blog-prose-body a:hover { text-decoration: underline; }
+.blog-related-course {
+  margin: 40px 0 0;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--accent-purple);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.blog-related-course-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.blog-related-course a {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-purple);
+}
+.blog-related-course a:hover { text-decoration: underline; }
 .blog-prose-body blockquote {
   border-left: 4px solid var(--accent-purple);
   padding: 4px 0 4px 20px;

@@ -2,6 +2,7 @@ import type { AppProps } from 'next/app'
 import { ChakraProvider, extendTheme } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
+import OrganizationSchema from '@/components/OrganizationSchema'
 import '../styles/globals.css'
 
 // Minimal theme: fonts + core brand colors only.
@@ -36,6 +37,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <link rel="canonical" key="canonical" href={`https://www.strivemath.com${canonicalPath}`} />
         </Head>
       )}
+      {isContentPath && <OrganizationSchema />}
       <Component {...pageProps} />
     </ChakraProvider>
   )

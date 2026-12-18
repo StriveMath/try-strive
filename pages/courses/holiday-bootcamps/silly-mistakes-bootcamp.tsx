@@ -1,9 +1,9 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
 import FaqSection from '@/components/FaqSection'
-import OrganizationSchema from '@/components/OrganizationSchema'
 
 // Sign Up Now → Stripe; Ask a Question → WhatsApp to Lauren.
 const trialUrl = 'https://calendly.com/strive-trial-class/try-a-math-class'
@@ -20,6 +20,7 @@ const pageUrl = 'https://www.strivemath.com/courses/holiday-bootcamps/silly-mist
 const courseJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Course',
+  '@id': `${pageUrl}#course`,
   name: 'Silly Mistakes Math Bootcamp',
   description: 'An 8-hour, 1-on-1 online holiday bootcamp for students who understand the work but lose marks on silly mistakes. Starts with a timed diagnostic paper, teaches safe methods and clear written working, and ends with a parent progress report.',
   provider: {
@@ -29,6 +30,8 @@ const courseJsonLd = {
     url: 'https://www.strivemath.com',
   },
   url: pageUrl,
+  // Price as shown on the page
+  offers: { '@type': 'Offer', category: 'Paid', price: '640', priceCurrency: 'SGD', description: '8 hours of 1-on-1 classes, diagnostic, materials and parent report included' },
   hasCourseInstance: {
     '@type': 'CourseInstance',
     courseMode: 'online',
@@ -90,8 +93,8 @@ export default function SillyMistakesBootcamp() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
         />
       </Head>
-      <OrganizationSchema />
 
+      <BreadcrumbSchema items={[{ name: 'Holiday Bootcamps', path: '/courses/holiday-bootcamps' }, { name: 'Silly Mistakes', path: '/courses/holiday-bootcamps/silly-mistakes-bootcamp' }]} />
       <Nav />
 
       <main>

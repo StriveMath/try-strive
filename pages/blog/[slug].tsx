@@ -2,7 +2,9 @@ import React from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
+import BreadcrumbSchema from '@/components/BreadcrumbSchema'
 import Footer from '@/components/Footer'
+import { ORG_ID } from '@/components/OrganizationSchema'
 import { GetStaticPaths, GetStaticProps } from 'next'
 import fs from 'fs'
 import path from 'path'
@@ -41,6 +43,17 @@ function BlogLink({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLA
 
 const components = { img: BlogImage, p: BlogParagraph, a: BlogLink, YouTubeEmbed, CodeEmbed }
 
+// "Related course" box shown after every post. Set `course` in a post's frontmatter to
+// pick one; posts without it point to Math. These are plain <a> tags (not next/link) because
+// /courses/coding is served by the main site, not this app.
+const RELATED_COURSES = {
+  '/courses/math': { text: 'Explore 1-on-1 online math classes' },
+  '/courses/coding': { text: 'Explore 1-on-1 coding classes for kids' },
+  '/courses/ai-coding': { text: 'Explore the AI coding course' },
+} as const
+type CoursePath = keyof typeof RELATED_COURSES
+const DEFAULT_COURSE: CoursePath = '/courses/math'
+
 interface FAQ {
   question: string
   answer: string
@@ -54,6 +67,7 @@ interface Frontmatter {
   tags: string[]
   coverImage?: string
   faqs?: FAQ[]
+  course?: CoursePath
 }
 
 interface BlogPostProps {
@@ -68,6 +82,9 @@ const IMAGES_BASE = 'https://images.strivemath.com'
 export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
   const publishDate = new Date(frontmatter.date)
   const modifiedDate = frontmatter.updatedDate ? new Date(frontmatter.updatedDate) : publishDate
+  const relatedCoursePath: CoursePath =
+    frontmatter.course && frontmatter.course in RELATED_COURSES ? frontmatter.course : DEFAULT_COURSE
+  const relatedCourse = RELATED_COURSES[relatedCoursePath]
 
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -77,8 +94,8 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
     datePublished: publishDate.toISOString(),
     dateModified: modifiedDate.toISOString(),
     url: `https://www.strivemath.com/blog/${slug}`,
-    author: { '@type': 'Organization', name: 'Strive', url: 'https://www.strivemath.com' },
-    publisher: { '@type': 'Organization', name: 'Strive', url: 'https://www.strivemath.com' },
+    author: { '@type': 'Organization', '@id': ORG_ID, name: 'Strive Math', url: 'https://www.strivemath.com' },
+    publisher: { '@id': ORG_ID },
   }
   if (frontmatter.coverImage) jsonLd.image = `${IMAGES_BASE}${frontmatter.coverImage}`
   if (frontmatter.tags?.length) jsonLd.keywords = frontmatter.tags.join(', ')
@@ -125,6 +142,7 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
         )}
       </Head>
 
+      <BreadcrumbSchema items={[{ name: 'Blog', path: '/blog' }, { name: frontmatter.title, path: `/blog/${slug}` }]} />
       <Nav />
 
       <main className="blog-post-layout">
@@ -169,6 +187,11 @@ export default function BlogPost({ source, frontmatter, slug }: BlogPostProps) {
           <div className="blog-prose-body">
             <MDXRemote {...source} components={components} />
           </div>
+
+          <aside className="blog-related-course" aria-label="Related course">
+            <span className="blog-related-course-label">Related course</span>
+            <a href={relatedCoursePath}>{relatedCourse.text} →</a>
+          </aside>
         </article>
       </main>
 

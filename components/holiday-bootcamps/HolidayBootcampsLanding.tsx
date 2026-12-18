@@ -19,7 +19,7 @@ export type BootcampsVariant = 'all' | 'math' | 'coding'
 const VARIANTS: Record<BootcampsVariant, { title: string; description: string; url: string; image: string; imageAlt: string; scrollTo?: string }> = {
   all: {
     title: 'Holiday Bootcamps for Kids — Strive',
-    description: '8-class holiday bootcamps in Math and Coding for students aged 8–18. 1-on-1 online sessions, flexible scheduling, and a completion certificate.',
+    description: '8-class holiday bootcamps in Math and Coding for students aged 8–19. 1-on-1 online sessions, flexible scheduling, and a completion certificate.',
     url: LANDING_URL,
     image: '/images/social/og-holiday-bootcamps.jpg',
     imageAlt: 'Strive Holiday Bootcamps: Math and Coding, 1-on-1 online, ages 8–18',
@@ -103,7 +103,7 @@ export default function HolidayBootcampsLanding({ variant = 'all' }: { variant?:
       <main>
         {/* HERO */}
         <header className="hero hero-bootcamp">
-          <div className="hero-tag">8 Classes · Ages 8–18 · Online</div>
+          <div className="hero-tag">8 Classes · Ages 8–19 · Online</div>
           <h1>
             Holiday<br />
             <span className="gradient-text">Bootcamps</span>
@@ -125,7 +125,7 @@ export default function HolidayBootcampsLanding({ variant = 'all' }: { variant?:
               <span className="hero-stat-label">Completion Certificate</span>
             </div>
             <div className="hero-stat">
-              <span className="hero-stat-value">8–18</span>
+              <span className="hero-stat-value">8–19</span>
               <span className="hero-stat-label">Ages</span>
             </div>
             <div className="hero-stat">
@@ -264,7 +264,7 @@ export default function HolidayBootcampsLanding({ variant = 'all' }: { variant?:
                     <h3>App + Game Dev in Python</h3>
                     <p className="bootcamp-card-tagline">Build real apps and games using Python from scratch</p>
                     <div className="bootcamp-card-meta">
-                      <span className="bootcamp-meta-chip">👥 Ages 8–18</span>
+                      <span className="bootcamp-meta-chip">👥 Ages 8–16</span>
                       <span className="bootcamp-meta-chip">⏱ 8 Hours</span>
                       <span className="bootcamp-meta-chip">🌐 Fully Online</span>
                       <span className="bootcamp-meta-chip">💰 SGD 680</span>
@@ -331,7 +331,7 @@ export default function HolidayBootcampsLanding({ variant = 'all' }: { variant?:
           <a href={trialUrl} className="btn-primary" style={{ fontSize: '18px', padding: '18px 44px' }}>
             Book Now
           </a>
-          <p className="cta-note">8 Classes · 1-on-1 · Ages 8–18 · Online</p>
+          <p className="cta-note">8 Classes · 1-on-1 · Ages 8–19 · Online</p>
         </section>
       </main>
 
